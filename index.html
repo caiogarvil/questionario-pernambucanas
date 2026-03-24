@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<!-- saved from url=(0073)file:///C:/Users/caior/Downloads/questionario_pernambucanas_sheets_2.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artefact × Pernambucanas — Pré-Discovery</title>
+<link href="./index_files/css2" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B4B;
+    --pink: #E5006D;
+    --pink-light: #fce4f0;
+    --navy-light: #e8ebf5;
+    --cream: #FAFAF7;
+    --white: #ffffff;
+    --gray: #6b7280;
+    --gray-light: #f4f4f6;
+    --border: #e2e4ea;
+    --text: #1a1a2e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); min-height: 100vh; }
+
+  /* HEADER */
+  header { background: var(--navy); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 20px rgba(13,27,75,0.3); }
+  .header-inner { max-width: 1100px; margin: 0 auto; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; }
+  .header-title { font-family: 'DM Serif Display', serif; font-size: 20px; color: #fff; }
+  .header-sub { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .header-right { display: flex; align-items: center; gap: 20px; }
+  .save-status { font-size: 11px; text-align: right; }
+  .save-status .save-label { color: rgba(255,255,255,0.4); margin-bottom: 5px; }
+  .save-status .save-time { color: rgba(255,255,255,0.6); font-weight: 500; }
+  .progress-bar-outer { width: 160px; height: 4px; background: rgba(255,255,255,0.12); border-radius: 2px; overflow: hidden; margin: 5px 0; }
+  .progress-bar-inner { height: 100%; background: var(--pink); border-radius: 2px; transition: width 0.4s ease; width: 0%; }
+  .progress-count { font-size: 10px; color: rgba(255,255,255,0.35); text-align: right; }
+
+  /* SYNC BADGE */
+  .sync-badge {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px; padding: 5px 12px; font-size: 11px; color: rgba(255,255,255,0.5);
+    transition: all 0.3s;
+  }
+  .sync-badge.syncing { color: #fbbf24; border-color: rgba(251,191,36,0.3); background: rgba(251,191,36,0.08); }
+  .sync-badge.synced  { color: #34d399; border-color: rgba(52,211,153,0.3); background: rgba(52,211,153,0.08); }
+  .sync-badge.error   { color: #f87171; border-color: rgba(248,113,113,0.3); background: rgba(248,113,113,0.08); }
+  .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .sync-badge.syncing .sync-dot { animation: pulseDot 1s infinite; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, #1a2f6e 100%); padding: 44px 32px 36px; border-bottom: 3px solid var(--pink); }
+  .hero-inner { max-width: 1100px; margin: 0 auto; }
+  .hero h2 { font-family: 'DM Serif Display', serif; font-size: 34px; color: #fff; line-height: 1.2; }
+  .hero h2 em { color: var(--pink); font-style: normal; }
+  .hero p { color: rgba(255,255,255,0.5); font-size: 14px; margin-top: 12px; max-width: 560px; line-height: 1.7; font-weight: 300; }
+  .hero-stats { display: flex; gap: 32px; margin-top: 28px; }
+  .stat-num { font-family: 'DM Serif Display', serif; font-size: 30px; color: var(--pink); line-height: 1; }
+  .stat-label { font-size: 11px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 3px; }
+
+  /* INSTRUCTIONS */
+  .instructions { background: var(--pink); padding: 12px 32px; }
+  .instructions-inner { max-width: 1100px; margin: 0 auto; font-size: 12px; color: #fff; font-weight: 300; }
+
+  /* MAIN */
+  main { max-width: 1100px; margin: 0 auto; padding: 36px 32px 80px; }
+
+  /* SECTION */
+  .section-header { display: flex; align-items: center; gap: 14px; margin: 44px 0 12px; }
+  .section-header:first-child { margin-top: 0; }
+  .section-pill { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; padding: 5px 14px; border-radius: 20px; color: #fff; }
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+  .section-count { font-size: 11px; color: var(--gray); }
+
+  /* TABLE */
+  .q-table { width: 100%; border-collapse: collapse; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 20px rgba(13,27,75,0.05); }
+  .q-table thead tr { background: var(--navy); }
+  .q-table thead th { padding: 11px 14px; font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 1px; text-align: left; }
+  .q-table thead th.col-num { width: 44px; text-align: center; }
+  .q-table thead th.col-q   { width: 38%; }
+  .q-table thead th.col-ans { background: var(--pink); width: 36%; }
+  .q-table thead th.col-resp{ width: 148px; }
+  .q-table thead th.col-st  { width: 128px; }
+
+  .q-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+  .q-table tbody tr:last-child { border-bottom: none; }
+  .q-table tbody tr:nth-child(even) { background: #f9faff; }
+  .q-table tbody tr:hover td { background: #f0f3ff !important; }
+  .q-table tbody td { padding: 16px 14px; vertical-align: top; font-size: 13.5px; line-height: 1.55; }
+
+  td.col-num { text-align: center; vertical-align: middle !important; }
+  .q-num-badge { font-family: 'DM Serif Display', serif; font-size: 17px; font-weight: bold; }
+
+  /* ANSWER */
+  textarea.answer-input {
+    width: 100%; min-height: 72px; border: 1.5px solid var(--border); border-radius: 8px;
+    padding: 9px 11px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text);
+    background: #fafaf7; resize: vertical; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  textarea.answer-input:focus { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(229,0,109,0.08); }
+  textarea.answer-input.has-content { background: #fffdf4; border-color: #f7c948; }
+  textarea.answer-input.rec-active { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,0.1); background: #fff5f5; }
+
+  /* RECORD BTN */
+  .record-btn {
+    display: flex; align-items: center; gap: 6px; margin-top: 6px;
+    padding: 5px 12px; border-radius: 20px; border: 1.5px solid var(--border);
+    background: #fff; color: var(--gray); font-family: 'DM Sans', sans-serif;
+    font-size: 11.5px; font-weight: 500; cursor: pointer; transition: all 0.2s; width: fit-content;
+  }
+  .record-btn:hover { border-color: var(--pink); color: var(--pink); background: var(--pink-light); }
+  .record-btn.recording { border-color: #ef4444; color: #ef4444; background: #fff5f5; animation: pulseBorder 1.2s infinite; }
+  .rec-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+  .record-btn.recording .rec-dot { animation: pulseDot 1s infinite; }
+
+  /* INPUTS */
+  input.resp-input, select.status-select {
+    width: 100%; border: 1.5px solid var(--border); border-radius: 8px;
+    padding: 7px 10px; font-family: 'DM Sans', sans-serif; font-size: 12px;
+    color: var(--text); background: #fff; outline: none; transition: border-color 0.2s;
+  }
+  input.resp-input:focus { border-color: var(--navy); }
+  select.status-select { cursor: pointer; }
+
+  /* FOOTER CTA */
+  .footer-cta { background: var(--navy); border-radius: 16px; padding: 32px 36px; display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 52px; flex-wrap: wrap; }
+  .footer-cta h3 { font-family: 'DM Serif Display', serif; font-size: 22px; color: #fff; }
+  .footer-cta p { color: rgba(255,255,255,0.4); font-size: 13px; margin-top: 6px; font-weight: 300; }
+  .btn-export { background: var(--pink); color: #fff; border: none; border-radius: 10px; padding: 14px 28px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+  .btn-export:hover { background: #c4005d; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(229,0,109,0.35); }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 28px; right: 28px; background: var(--navy); color: #fff; padding: 13px 20px; border-radius: 10px; font-size: 13px; font-weight: 500; box-shadow: 0 8px 30px rgba(13,27,75,0.35); transform: translateY(80px); opacity: 0; transition: all 0.3s ease; z-index: 999; border-left: 3px solid var(--pink); }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  @keyframes pulseDot    { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+  @keyframes pulseBorder { 0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.3)} 50%{box-shadow:0 0 0 4px rgba(239,68,68,0)} }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="header-title">Artefact × Pernambucanas</div>
+      <div class="header-sub">Pré-Discovery · Personalização &amp; CRM · Março 2026</div>
+    </div>
+    <div class="header-right">
+      <div id="syncBadge" class="sync-badge synced">
+        <span class="sync-dot"></span>
+        <span id="syncLabel">✓ Salvo no Sheets às 11:03</span>
+      </div>
+      <div class="save-status">
+        <div class="save-label">Progresso</div>
+        <div class="progress-bar-outer"><div class="progress-bar-inner" id="progressBar" style="width: 5%;"></div></div>
+        <div class="progress-count" id="progressCount">1 de 20 respondidas</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <h2>Questionário de <em>Pré-Discovery</em> — Pernambucanas</h2>
+    <p>Preencha as perguntas abaixo antes da sessão de discovery. Use o botão <strong>🎙 Gravar áudio</strong> para transcrever sua fala automaticamente. As respostas são <strong>salvas em tempo real no Google Sheets</strong>.</p>
+    <div class="hero-stats">
+      <div><div class="stat-num">22</div><div class="stat-label">Perguntas</div></div>
+      <div><div class="stat-num">7</div><div class="stat-label">Temas</div></div>
+      <div><div class="stat-num" id="answeredStat">1</div><div class="stat-label">Respondidas</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- INSTRUCTIONS -->
+<div class="instructions">
+  <div class="instructions-inner">
+    📝 <strong>Como preencher:</strong> Digite ou use o microfone · Indique o Responsável · Status: ✅ Completo | ⏳ Em andamento | ❌ Não aplicável · <strong>Respostas salvas automaticamente no Google Sheets</strong>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main id="mainContent"><div class="section-header">
+      <span class="section-pill" style="background:#0D1B4B">Prioridades &amp; Visão</span>
+      <div class="section-line"></div>
+      <span class="section-count">2 perguntas</span>
+    </div><div style="border-radius: 12px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.06) 0px 1px 3px, rgba(13, 27, 75, 0.05) 0px 4px 20px;"><table class="q-table"><thead><tr>
+      <th class="col-num">#</th>
+      <th class="col-q">Pergunta</th>
+      <th class="col-ans">Resposta (Preencher)</th>
+      <th class="col-resp">Responsável</th>
+      <th class="col-st">Status</th>
+    </tr></thead><tbody><tr style="background: rgb(255, 255, 255);">
+        <td class="col-num" style="background:#ffffff">
+          <span class="q-num-badge" style="color:#0D1B4B">1</span>
+        </td>
+        <td style="background:#ffffff"><div style="font-size:13px;line-height:1.6;color:#1a1a2e">Quais são as 2-3 maiores apostas de negócio para 2026? O que precisa acontecer no CRM/ecommerce para que o ano seja considerado um sucesso?</div></td>
+        <td style="padding:12px 14px;background:#ffffff">
+          <textarea class="answer-input has-content" id="ans-q1" rows="3" placeholder="Digite sua resposta aqui..."></textarea>
+          <button class="record-btn" id="rec-q1" onclick="toggleRec(&#39;q1&#39;)">
+            <span class="rec-dot"></span>
+            <span class="rec-lbl">🎙 Gravar áudio</span>
+          </button>
+        </td>
+        <td style="background:#ffffff;padding:12px 14px">
+          <input type="text" class="resp-input" id="resp-q1" placeholder="Nome / Área" value="">
+        </td>
+        <td style="background:#ffffff;padding:12px 14px">
+          <select class="status-select" id="status-q1">
+            <option value="pending" selected="">⏳ Em andamento</option>
+            <option value="done">✅ Completo</option>
+            <option value="na">❌ N/A</option>
+          </select>
+        </td>
+      </tr><tr style="background: rgb(249, 250, 255);">
+        <td class="col-num" style="background:#f9faff">
+          <span class="q-num-badge" style="color:#0D1B4B">2</span>
+        </td>
+        <td style="background:#f9faff"><div style="font-size:13px;line-height:1.6;color:#1a1a2e">Quais os maiores desafios de CRM enfrentados pela Pernambucanas atualmente?</div></td>
+        <td style="padding:12px 14px;background:#f9faff">
+          <textarea class="answer-input " id="ans-q2" rows="3" placeholder="Digite sua resposta aqui..."></textarea>
+          <button class="record-btn" id="rec-q2" onclick="toggleRec(&#39;q2&#39;)">
+            <span class="rec-dot"></span>
+            <span class="rec-lbl">🎙 Gravar áudio</span>
+          </button>
+        </td>
+        <td style="background:#f9faff;padding:12px 14px">
+          <input type="text" class="resp-input" id="resp-q2" placeholder="Nome / Área" value="">
+        </td>
+        <td style="background:#f9faff;padding:12px 14px">
+          <select class="status-select" id="status-q2">
+            <option value="pending" selected="">⏳ Em andamento</option>
+            <option value="done">✅ Completo</option>
+            <option value="na">❌ N/A</option>
+          </select>
+        </td>
+      </tr></tbody></table></div><div class="section-header">
+      <span class="section-pill" style="background:#E5006D">Casos de Uso &amp; Gaps</span>
+      <div class="section-line"></div>
+      <span class="section-count">3 perguntas</span>
+    </div><div style="border-radius: 12px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.06) 0px 1px 3px, rgba(13, 27, 75, 0.05) 0px 4px 20px;"><table class="q-table"><thead><tr>
+      <th class="col-num">#</th>
+      <th class="col-q">Pergunta</th>
+      <th class="col-ans">Resposta (Preencher)</th>
+      <th class="col-resp">Responsável</th>
+      <th class="col-st">Status</th>
+    </tr></thead><tbody><tr style="background: rgb(255, 255, 255);">
+        <td class="col-num" style="background:#ffffff">
+          <span class="q-num-badge" style="color:#E5006D">3</span>
+        </td>
+        <td style="background:#ffffff"><div style="font-size:13px;line-height:1.6;color:#1a1a2e">Quais iniciativas de personalização ou CRM vocês já tentaram e não escalaram? Por quê não foram escaladas?</div></td>
+        <td style="padding:12px 14px;background:#ffffff">
+          <textarea class="answer-input " id="ans-q3" rows="3" placeholder="Digite sua resposta aqui..."></textarea>
+          <button class="record-btn" id="rec-q3" onclick="toggleRec(&#39;q3&#39;)">
+            <span class="rec-dot"></span>
+            <span class="rec-lbl">🎙 Gravar áudio</span>
+          </button>
+        </td>
+        <td style="background:#ffffff;padding:12px 14px">
+          <input type="text" class="resp-input" id="resp-q3" placeholder="Nome / Área" value="">
+        </td>
+        <td style="background:#ffffff;padding:12px 14px">
+          <select class="status-select" id="status-q3">
+            <option value="pending" selected="">⏳ Em andamento</option>
+            <option value="done">✅ Completo</option>
+            <option value="na">❌ N/A</option>
+          </select>
+        </td>
+      </tr><tr style="background: rgb(249, 250, 255);">
+        <td class="col-num" style="background:#f9faff">
+          <span class="q-num-badge" style="color:#E5006D">4</span>
+        </td>
+        <td style="background:#f9faff"><div style="font-size:13px;line-height:1.6;color:#1a1a2e">Existe algum caso de uso que a liderança já endossou mas ainda não saiu do papel?</div></td>
+        <td style="padding:12px 14px;background:#f9faff">
+          <textarea class="answer-input " id="ans-q4" rows="3" placeholder="Digite sua resposta aqui..."></textarea>
+          <button class="record-btn" id="rec-q4" onclick="toggleRec(&#39;q4&#39;)">
+            <span class="rec-dot"></span>
+            <span class="rec-lbl">🎙 Gravar áudio</span>
+          </button>
+        </td>
+        <td style="background:#f9faff;padding:12px 14px">
+          <input type="text" class="resp-input" id="resp-q4" placeholder="Nome / Área" value="">
+        </td>
+        <td style="background:#f9faff;padding:12px 14px">
+          <select class="status-select" id="status-q4">
+            <option value="pending" selected="">⏳ Em andamento</option>
+            <option value="done">✅ Completo</option>
+            <option value="na">❌ N/A</option>
+          </select>
+        </td>
+      </tr><tr style="background: rgb(255, 255, 255);">
+        <td class="col-num" style="background:#ffffff">
+          <span class="q-num-badge" style="color:#E5006D">5</span>
+        </td>
+        <td style="background:#ffffff"><div style="font-size:13px;line-height:1.6;color:#1a1a2e">Já existe um mapeamento claro de quais casos de uso vocês querem desenvolver e com qual prioridade?</div></td>
+        <td style="padding:12px 14px;background:#ffffff">
+          <textarea class="answer-input " id="ans-q5" rows="3" placeholder="Digite sua resposta aqui..."></textarea>
+          <button class="record-btn" id="rec-q5" onclick="toggleRec(&#39;q5&#39;)">
+            <span class="rec-dot"></span>
+            <span class="rec-lbl">🎙 Gravar áudio</span>
+          </button>
+        </td>
+        <td style="background:#ffffff;padding:12px 14px">
+          <input type="text" class="resp-input" id="resp-q5" placeholder="Nome / Área" value="">
+        </td>
+        <td style="background:#ffffff;padding:12px 14px">
+          <select class="status-select" id="status-q5">
+            <option value="pending" selected="">⏳ Em andamento</option>
+            <option value="done">✅ Completo</option>
+            <option value="na">❌ N/A</option>
+          </select>
+        </td>
+      </tr></tbody></table></div><div class="section-header">
+      <span class="section-pill" style="background:#0D1B4B">Dados &amp; Arquitetura</span>
+      <div class="section-line"></div>
+      <span class="section-count">2 perguntas</span>
+    </div><div style="border-radius: 12px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.06) 0px 1px 3px, rgba(13, 27, 75, 0.05) 0px 4px 20px;"><table class="q-table"><thead><tr>
+      <th class="col-num">#</th>
+      <th class="col-q">Pergunta</th>
+      <th class="col-ans">Resposta (Preencher)</th>
+      <th class="col-resp">Responsável</th>
+      <th class="col-st">Status</th>
+    </tr></thead><tbody><tr style="background: rgb(255, 255, 255);">
+        <td class="col-num" style="background:#ffffff">
+          <span class="q-num-badge" style="color:#0D1B4B">6</span>
+        </td>
+        <td style="background:#ffffff"><div style="font-size:13px;line-height:1.6;color:#1a1a2e">Como a operação da Perfisa, lojas físicas e e-commerce estão interligadas hoje, e como esses dados alimentam a comunicação com o cliente?</div></td>
+        <td style="padding:12px 14px;background:#ffffff">
+          <textarea class="answer-input " id="ans-q6" rows="3" placeholder="Digite sua resposta aqui..."></textarea>
+          <button class="record-btn" id="rec-q6" onclick="toggleRec(&#39;q6&#39;)">
+            <span class="rec-dot"></span>
+            <span class="rec-lbl">🎙 Gravar áudio</span>
+          </button>
+        </td>
+        <td style="background:#ffffff;padding:12px 14px">
+          <input type="text" class="resp-input" id="resp-q6" placeholder="Nome / Área" value="">
+        </td>
+        <td style="background:#ffffff;padding:12px 14px">
+          <select class="status-select" id="status-q6">
+            <option value="pending" selected="">⏳ Em andamento</option>
+            <option value="done">✅ Completo</option>
+            <option value="na">❌ N/A</option>
+          </select>
+        </td>
+      </tr><tr style="background: rgb(249, 250, 255);">
+        <td class="col-num" style="background:#f9faff">
+          <span class="q-num-badge" style="color:#0D1B4B">7</span>
+        </td>
+        <td style="background:#f9faff"><div style="font-size:13px;line-height:1.6;color:#1a1a2e">Existe unificação de identidade do cliente (ID único) entre loja, ecommerce e Perfisa? Se sim, como ela é feita e quais tecnologias são utilizadas?</div></td>
+        <td style="padding:12px 14px;background:#f9faff">
+          <textarea class="answer-input " id="ans-q7" rows="3" placeholder="Digite sua resposta aqui..."></textarea>
+          <button class="record-btn" id="rec-q7" onclick="toggleRec(&#39;q7&#39;)">
+            <span class="rec-dot"></span>
+            <span class="rec-lbl">🎙 Gravar áudio</span>
+          </button>
+        </td>
+        <td style="background:#f9faff;padding:12px 14px">
+          <input type="text" class="resp-input" id="resp-q7" placeholder="Nome / Área" value="">
+        </td>
+        <td style="background:#f9faff;padding:12px 14px">
+          <select class="status-select" id="status-q7">
+            <option value="pending" selected="">⏳ Em andamento</option>
+            <option value="done">✅ Completo</option>
+            <option value="na">❌ N/A</option>
+          </select>
+        </td>
+      </tr></tbody></table></div><div class="section-header">
+      <span class="section-pill" style="background:#E5006D">Personalização &amp; Audiências</span>
+      <div class="section-line"></div>
+      <span class="section-count">4 perguntas</span>
+    </div><div style="border-radius: 12px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.06) 0px 1px 3px, rgba(13, 27, 75, 0.05) 0px 4px 20px;"><table class="q-table"><thead><tr>
+      <th class="col-num">#</th>
+      <th class="col-q">Pergunta</th>
+      <th class="col-ans">Resposta (Preencher)</th>
+      <th class="col-resp">Responsável</th>
+      <th class="col-st">Status</th>
+    </tr></thead><tbody><tr style="background: rgb(255, 255, 255);">
+        <td class="col-num" style="background:#ffffff">
+          <span class="q-num-badge" style="color:#E5006D">8</span>
+        </td>
+        <td style="background:#ffffff"><div style="font-size:13px;line-height:1.6;color:#1a1a2e">Como é feita a personalização de comunicação para clientes hoje e como vocês gostariam que fosse?</div></td>
+        <td style="padding:12px 14px;background:#ffffff">
+          <textarea class="answer-input " id="ans-q8" rows="3" placeholder="Digite sua resposta aqui..."></textarea>
+          <button class="record-btn" id="rec-q8" onclick="toggleRec(&#39;q8&#39;)">
+            <span class="rec-dot"></span>
+            <span class="rec-lbl">🎙 Gravar áudio</span>
+          </button>
+        </td>
+        <td style="background:#ffffff;padding:12px 14px">
+          <input type="text" class="resp-input" id="resp-q8" placeholder="Nome / Área" value="">
+        </td>
+        <td style="background:#ffffff;padding:12px 14px">
+          <select class="status-select" id="status-q8">
+            <option value="pending" selected="">⏳ Em andamento</option>
+            <option value="done">✅ Completo</option>
+            <option value="na">❌ N/A</option>
+          </select>
+        </td>
+      </tr><tr style="background: rgb(249, 250, 255);">
+        <td class="col-num" style="background:#f9faff">
+          <span class="q-num-badge" style="color:#E5006D">9</span>
+        </td>
+        <td style="background:#f9faff"><div style="font-size:13px;line-height:1.6;color:#1a1a2e">Qual a maior dor que existe atualmente com relação à hiperpersonalização da comunicação com o cliente?</div></td>
+        <td style="padding:12px 14px;background:#f9faff">
+          <textarea class="answer-input " id="ans-q9" rows="3" placeholder="Digite sua resposta aqui..."></textarea>
+          <button class="record-btn" id="rec-q9" onclick="toggleRec(&#39;q9&#39;)">
+            <span class="rec-dot"></span>
+            <span class="rec-lbl">🎙 Gravar áudio</span>
+          </button>
+        </td>
+        <td style="background:#f9faff;padding:12px 14px">
+          <input type="text" class="resp-input" id="resp-q9" placeholder="Nome / Área" value="">
+        </td>
+        <td style="background:#f9faff;padding:12px 14px">
+          <select class="status-select" id="status-q9">
+            <option value="pending" selected="">⏳ Em andamento</option>
+            <option value="done">✅ Completo</option>
+            <option value="na">❌ N/A</option>
+          </select>
+        </td>
+      </tr><tr style="background: rgb(255, 255, 255);">
+        <td class="col-num" style="background:#ffffff">
+          <span class="q-num-badge" style="color:#E5006D">10</span>
+        </td>
+        <td style="background:#ffffff"><div style="font-size:13px;line-height:1.6;color:#1a1a2e">Se vocês pudessem personalizar uma coisa só na jornada do cliente agora (comunicação, produto, oferta, preço, criativo...) o que teria o maior impacto no negócio?</div></td>
+        <td style="padding:12px 14px;background:#ffffff">
+          <textarea class="answer-input " id="ans-q10" rows="3" placeholder="Digite sua resposta aqui..."></textarea>
+          <button class="record-btn" id="rec-q10" onclick="toggleRec(&#39;q10&#39;)">
+            <span class="rec-dot"></span>
+            <span class="rec-lbl">🎙 Gravar áudio</span>
+          </button>
+        </td>
+        <td style="background:#ffffff;padding:12px 14px">
+          <input type="text" class="resp-input" id="resp-q10" placeholder="Nome / Área" value="">
+        </td>
+        <td style="background:#ffffff;padding:12px 14px">
+          <select class="status-select" id="status-q10">
+            <option value="pending" selected="">⏳ Em andamento</option>
+            <option value="done">✅ Completo</option>
+            <option value="na">❌ N/A</option>
+          </select>
+        </td>
+      </tr><tr style="background: rgb(249, 250, 255);">
+        <td class="col-num" style="background:#f9faff">
+          <span class="q-num-badge" style="color:#E5006D">11</span>
+        </td>
+        <td style="background:#f9faff"><div style="font-size:13px;line-height:1.6;color:#1a1a2e">Quais dados de cliente são usados como input para segmentação hoje? (ex.: RFM, histórico de compra, dados demográficos, comportamento no site/app)</div></td>
+        <td style="padding:12px 14px;background:#f9faff">
+          <textarea class="answer-input " id="ans-q11" rows="3" placeholder="Digite sua resposta aqui..."></textarea>
+          <button class="record-btn" id="rec-q11" onclick="toggleRec(&#39;q11&#39;)">
+            <span class="rec-dot"></span>
+            <span class="rec-lbl">🎙 Gravar áudio</span>
+          </button>
+        </td>
+        <td style="background:#f9faff;padding:12px 14px">
+          <input type="text" class="resp-input" id="resp-q11" placeholder="Nome / Área" value="">
+        </td>
+        <td style="background:#f9faff;padding:12px 14px">
+          <select class="status-select" id="status-q11">
+            <option value="pending" selected="">⏳ Em andamento</option>
+            <option value="done">✅ Completo</option>
+            <option value="na">❌ N/A</option>
+          </select>
+        </td>
+      </tr></tbody></table></div><div class="section-header">
+      <span class="section-pill" style="background:#0D1B4B">Mensuração &amp; Financeiro</span>
+      <div class="section-line"></div>
+      <span class="section-count">3 perguntas</span>
+    </div><div style="border-radius: 12px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.06) 0px 1px 3px, rgba(13, 27, 75, 0.05) 0px 4px 20px;"><table class="q-table"><thead><tr>
+      <th class="col-num">#</th>
+      <th class="col-q">Pergunta</th>
+      <th class="col-ans">Resposta (Preencher)</th>
+      <th class="col-resp">Responsável</th>
+      <th class="col-st">Status</th>
+    </tr></thead><tbody><tr style="background: rgb(255, 255, 255);">
+        <td class="col-num" style="background:#ffffff">
+          <span class="q-num-badge" style="color:#0D1B4B">12</span>
+        </td>
+        <td style="background:#ffffff"><div style="font-size:13px;line-height:1.6;color:#1a1a2e">Qual é a metodologia atual para mensurar o impacto das ações de CRM? Existe modelo de atribuição ou teste A/B sistemático (holdout groups)?</div></td>
+        <td style="padding:12px 14px;background:#ffffff">
+          <textarea class="answer-input " id="ans-q12" rows="3" placeholder="Digite sua resposta aqui..."></textarea>
+          <button class="record-btn" id="rec-q12" onclick="toggleRec(&#39;q12&#39;)">
+            <span class="rec-dot"></span>
+            <span class="rec-lbl">🎙 Gravar áudio</span>
+          </button>
+        </td>
+        <td style="background:#ffffff;padding:12px 14px">
+          <input type="text" class="resp-input" id="resp-q12" placeholder="Nome / Área" value="">
+        </td>
+        <td style="background:#ffffff;padding:12px 14px">
+          <select class="status-select" id="status-q12">
+            <option value="pending" selected="">⏳ Em andamento</option>
+            <option value="done">✅ Completo</option>
+            <option value="na">❌ N/A</option>
+          </select>
+        </td>
+      </tr><tr style="background: rgb(249, 250, 255);">
+        <td class="col-num" style="background:#f9faff">
+          <span class="q-num-badge" style="color:#0D1B4B">13</span>
+        </td>
+        <td style="background:#f9faff"><div style="font-size:13px;line-height:1.6;color:#1a1a2e">A dor de 'não conseguir mensurar financeiramente' se refere à falta de conexão entre ações de marketing e resultado de vendas, ou algo mais específico (ex.: margem, LTV, ROI incremental)?</div></td>
+        <td style="padding:12px 14px;background:#f9faff">
+          <textarea class="answer-input " id="ans-q13" rows="3" placeholder="Digite sua resposta aqui..."></textarea>
+          <button class="record-btn" id="rec-q13" onclick="toggleRec(&#39;q13&#39;)">
+            <span class="rec-dot"></span>
+            <span class="rec-lbl">🎙 Gravar áudio</span>
+          </button>
+        </td>
+        <td style="background:#f9faff;padding:12px 14px">
+          <input type="text" class="resp-input" id="resp-q13" placeholder="Nome / Área" value="">
+        </td>
+        <td style="background:#f9faff;padding:12px 14px">
+          <select class="status-select" id="status-q13">
+            <option value="pending" selected="">⏳ Em andamento</option>
+            <option value="done">✅ Completo</option>
+            <option value="na">❌ N/A</option>
+          </select>
+        </td>
+      </tr><tr style="background: rgb(255, 255, 255);">
+        <td class="col-num" style="background:#ffffff">
+          <span class="q-num-badge" style="color:#0D1B4B">14</span>
+        </td>
+        <td style="background:#ffffff"><div style="font-size:13px;line-height:1.6;color:#1a1a2e">As ações de CRM hoje são avaliadas isoladamente ou existe uma visão integrada de ROI considerando custo de canal, margem do produto e LTV do cliente?</div></td>
+        <td style="padding:12px 14px;background:#ffffff">
+          <textarea class="answer-input " id="ans-q14" rows="3" placeholder="Digite sua resposta aqui..."></textarea>
+          <button class="record-btn" id="rec-q14" onclick="toggleRec(&#39;q14&#39;)">
+            <span class="rec-dot"></span>
+            <span class="rec-lbl">🎙 Gravar áudio</span>
+          </button>
+        </td>
+        <td style="background:#ffffff;padding:12px 14px">
+          <input type="text" class="resp-input" id="resp-q14" placeholder="Nome / Área" value="">
+        </td>
+        <td style="background:#ffffff;padding:12px 14px">
+          <select class="status-select" id="status-q14">
+            <option value="pending" selected="">⏳ Em andamento</option>
+            <option value="done">✅ Completo</option>
+            <option value="na">❌ N/A</option>
+          </select>
+        </td>
+      </tr></tbody></table></div><div class="section-header">
+      <span class="section-pill" style="background:#E5006D">Clusterização &amp; Ciclo de Vida</span>
+      <div class="section-line"></div>
+      <span class="section-count">3 perguntas</span>
+    </div><div style="border-radius: 12px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.06) 0px 1px 3px, rgba(13, 27, 75, 0.05) 0px 4px 20px;"><table class="q-table"><thead><tr>
+      <th class="col-num">#</th>
+      <th class="col-q">Pergunta</th>
+      <th class="col-ans">Resposta (Preencher)</th>
+      <th class="col-resp">Responsável</th>
+      <th class="col-st">Status</th>
+    </tr></thead><tbody><tr style="background: rgb(255, 255, 255);">
+        <td class="col-num" style="background:#ffffff">
+          <span class="q-num-badge" style="color:#E5006D">15</span>
+        </td>
+        <td style="background:#ffffff"><div style="font-size:13px;line-height:1.6;color:#1a1a2e">Sobre o motor de clusterização interno, quantos segmentos/clusters existem atualmente e como eles são criados? (comportamento de compra, dados demográficos, financeiros...)</div></td>
+        <td style="padding:12px 14px;background:#ffffff">
+          <textarea class="answer-input " id="ans-q15" rows="3" placeholder="Digite sua resposta aqui..."></textarea>
+          <button class="record-btn" id="rec-q15" onclick="toggleRec(&#39;q15&#39;)">
+            <span class="rec-dot"></span>
+            <span class="rec-lbl">🎙 Gravar áudio</span>
+          </button>
+        </td>
+        <td style="background:#ffffff;padding:12px 14px">
+          <input type="text" class="resp-input" id="resp-q15" placeholder="Nome / Área" value="">
+        </td>
+        <td style="background:#ffffff;padding:12px 14px">
+          <select class="status-select" id="status-q15">
+            <option value="pending" selected="">⏳ Em andamento</option>
+            <option value="done">✅ Completo</option>
+            <option value="na">❌ N/A</option>
+          </select>
+        </td>
+      </tr><tr style="background: rgb(249, 250, 255);">
+        <td class="col-num" style="background:#f9faff">
+          <span class="q-num-badge" style="color:#E5006D">16</span>
+        </td>
+        <td style="background:#f9faff"><div style="font-size:13px;line-height:1.6;color:#1a1a2e">Existem modelos avançados de ML integrados à clusterização e ciclo de vida (propensão à compra, churn ou reativação) em produção?</div></td>
+        <td style="padding:12px 14px;background:#f9faff">
+          <textarea class="answer-input " id="ans-q16" rows="3" placeholder="Digite sua resposta aqui..."></textarea>
+          <button class="record-btn" id="rec-q16" onclick="toggleRec(&#39;q16&#39;)">
+            <span class="rec-dot"></span>
+            <span class="rec-lbl">🎙 Gravar áudio</span>
+          </button>
+        </td>
+        <td style="background:#f9faff;padding:12px 14px">
+          <input type="text" class="resp-input" id="resp-q16" placeholder="Nome / Área" value="">
+        </td>
+        <td style="background:#f9faff;padding:12px 14px">
+          <select class="status-select" id="status-q16">
+            <option value="pending" selected="">⏳ Em andamento</option>
+            <option value="done">✅ Completo</option>
+            <option value="na">❌ N/A</option>
+          </select>
+        </td>
+      </tr><tr style="background: rgb(255, 255, 255);">
+        <td class="col-num" style="background:#ffffff">
+          <span class="q-num-badge" style="color:#E5006D">17</span>
+        </td>
+        <td style="background:#ffffff"><div style="font-size:13px;line-height:1.6;color:#1a1a2e">Como os outputs dos modelos e feedback de campanhas retroalimentam as ações de CRM hoje? O loop de aprendizado existe de forma automatizada ou é manual?</div></td>
+        <td style="padding:12px 14px;background:#ffffff">
+          <textarea class="answer-input " id="ans-q17" rows="3" placeholder="Digite sua resposta aqui..."></textarea>
+          <button class="record-btn" id="rec-q17" onclick="toggleRec(&#39;q17&#39;)">
+            <span class="rec-dot"></span>
+            <span class="rec-lbl">🎙 Gravar áudio</span>
+          </button>
+        </td>
+        <td style="background:#ffffff;padding:12px 14px">
+          <input type="text" class="resp-input" id="resp-q17" placeholder="Nome / Área" value="">
+        </td>
+        <td style="background:#ffffff;padding:12px 14px">
+          <select class="status-select" id="status-q17">
+            <option value="pending" selected="">⏳ Em andamento</option>
+            <option value="done">✅ Completo</option>
+            <option value="na">❌ N/A</option>
+          </select>
+        </td>
+      </tr></tbody></table></div><div class="section-header">
+      <span class="section-pill" style="background:#0D1B4B">Omnicanalidade</span>
+      <div class="section-line"></div>
+      <span class="section-count">3 perguntas</span>
+    </div><div style="border-radius: 12px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.06) 0px 1px 3px, rgba(13, 27, 75, 0.05) 0px 4px 20px;"><table class="q-table"><thead><tr>
+      <th class="col-num">#</th>
+      <th class="col-q">Pergunta</th>
+      <th class="col-ans">Resposta (Preencher)</th>
+      <th class="col-resp">Responsável</th>
+      <th class="col-st">Status</th>
+    </tr></thead><tbody><tr style="background: rgb(255, 255, 255);">
+        <td class="col-num" style="background:#ffffff">
+          <span class="q-num-badge" style="color:#0D1B4B">18</span>
+        </td>
+        <td style="background:#ffffff"><div style="font-size:13px;line-height:1.6;color:#1a1a2e">Qual é o nível de integração atual entre loja física, ecommerce e Perfisa do ponto de vista de visão unificada do cliente?</div></td>
+        <td style="padding:12px 14px;background:#ffffff">
+          <textarea class="answer-input " id="ans-q18" rows="3" placeholder="Digite sua resposta aqui..."></textarea>
+          <button class="record-btn" id="rec-q18" onclick="toggleRec(&#39;q18&#39;)">
+            <span class="rec-dot"></span>
+            <span class="rec-lbl">🎙 Gravar áudio</span>
+          </button>
+        </td>
+        <td style="background:#ffffff;padding:12px 14px">
+          <input type="text" class="resp-input" id="resp-q18" placeholder="Nome / Área" value="">
+        </td>
+        <td style="background:#ffffff;padding:12px 14px">
+          <select class="status-select" id="status-q18">
+            <option value="pending" selected="">⏳ Em andamento</option>
+            <option value="done">✅ Completo</option>
+            <option value="na">❌ N/A</option>
+          </select>
+        </td>
+      </tr><tr style="background: rgb(249, 250, 255);">
+        <td class="col-num" style="background:#f9faff">
+          <span class="q-num-badge" style="color:#0D1B4B">19</span>
+        </td>
+        <td style="background:#f9faff"><div style="font-size:13px;line-height:1.6;color:#1a1a2e">O maior gap de omnicanalidade hoje é de dados (não sabe que é o mesmo cliente) ou de comunicação (sabe quem é, mas não se comunica de forma integrada)?</div></td>
+        <td style="padding:12px 14px;background:#f9faff">
+          <textarea class="answer-input " id="ans-q19" rows="3" placeholder="Digite sua resposta aqui..."></textarea>
+          <button class="record-btn" id="rec-q19" onclick="toggleRec(&#39;q19&#39;)">
+            <span class="rec-dot"></span>
+            <span class="rec-lbl">🎙 Gravar áudio</span>
+          </button>
+        </td>
+        <td style="background:#f9faff;padding:12px 14px">
+          <input type="text" class="resp-input" id="resp-q19" placeholder="Nome / Área" value="">
+        </td>
+        <td style="background:#f9faff;padding:12px 14px">
+          <select class="status-select" id="status-q19">
+            <option value="pending" selected="">⏳ Em andamento</option>
+            <option value="done">✅ Completo</option>
+            <option value="na">❌ N/A</option>
+          </select>
+        </td>
+      </tr><tr style="background: rgb(255, 255, 255);">
+        <td class="col-num" style="background:#ffffff">
+          <span class="q-num-badge" style="color:#0D1B4B">20</span>
+        </td>
+        <td style="background:#ffffff"><div style="font-size:13px;line-height:1.6;color:#1a1a2e">Qual das três frentes (loja, ecommerce, Perfisa) tem maior urgência de integração na visão do time de CRM? Por quê?</div></td>
+        <td style="padding:12px 14px;background:#ffffff">
+          <textarea class="answer-input " id="ans-q20" rows="3" placeholder="Digite sua resposta aqui..."></textarea>
+          <button class="record-btn" id="rec-q20" onclick="toggleRec(&#39;q20&#39;)">
+            <span class="rec-dot"></span>
+            <span class="rec-lbl">🎙 Gravar áudio</span>
+          </button>
+        </td>
+        <td style="background:#ffffff;padding:12px 14px">
+          <input type="text" class="resp-input" id="resp-q20" placeholder="Nome / Área" value="">
+        </td>
+        <td style="background:#ffffff;padding:12px 14px">
+          <select class="status-select" id="status-q20">
+            <option value="pending" selected="">⏳ Em andamento</option>
+            <option value="done">✅ Completo</option>
+            <option value="na">❌ N/A</option>
+          </select>
+        </td>
+      </tr></tbody></table></div><div class="footer-cta">
+    <div>
+      <h3>Pronto? Exporte suas respostas.</h3>
+      <p>Gera um arquivo .txt com todas as perguntas e respostas. As respostas já estão salvas no Google Sheets automaticamente.</p>
+    </div>
+    <button class="btn-export" onclick="exportAnswers()">Exportar Respostas →</button>
+  </div></main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── Config ────────────────────────────────────────────────────────────────────
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyIsdYl2FTng90P9dw14oKBxqpV7m-YdfZIWPRNMMOlKcaVjv1eISGT6b-79AgHB2Ts/exec";
+const SHEET_ID = "1GY1Erqm5-G_OhYBjRJmznOH4uixW-A0C02g1o1pL3s8"; // Artefact - Questionário - Pernambucanas
+const LOCAL_KEY = "pnb_discovery_backup";
+
+// ── Data ──────────────────────────────────────────────────────────────────────
+const SECTIONS = [
+  {
+    title: "Prioridades & Visão", color: "#0D1B4B",
+    questions: [
+      "Quais são as 2-3 maiores apostas de negócio para 2026? O que precisa acontecer no CRM/ecommerce para que o ano seja considerado um sucesso?",
+      "Quais os maiores desafios de CRM enfrentados pela Pernambucanas atualmente?"
+    ]
+  },
+  {
+    title: "Casos de Uso & Gaps", color: "#E5006D",
+    questions: [
+      "Quais iniciativas de personalização ou CRM vocês já tentaram e não escalaram? Por quê não foram escaladas?",
+      "Existe algum caso de uso que a liderança já endossou mas ainda não saiu do papel?",
+      "Já existe um mapeamento claro de quais casos de uso vocês querem desenvolver e com qual prioridade?"
+    ]
+  },
+  {
+    title: "Dados & Arquitetura", color: "#0D1B4B",
+    questions: [
+      "Como a operação da Perfisa, lojas físicas e e-commerce estão interligadas hoje, e como esses dados alimentam a comunicação com o cliente?",
+      "Existe unificação de identidade do cliente (ID único) entre loja, ecommerce e Perfisa? Se sim, como ela é feita e quais tecnologias são utilizadas?"
+    ]
+  },
+  {
+    title: "Personalização & Audiências", color: "#E5006D",
+    questions: [
+      "Como é feita a personalização de comunicação para clientes hoje e como vocês gostariam que fosse?",
+      "Qual a maior dor que existe atualmente com relação à hiperpersonalização da comunicação com o cliente?",
+      "Se vocês pudessem personalizar uma coisa só na jornada do cliente agora (comunicação, produto, oferta, preço, criativo...) o que teria o maior impacto no negócio?",
+      "Quais dados de cliente são usados como input para segmentação hoje? (ex.: RFM, histórico de compra, dados demográficos, comportamento no site/app)"
+    ]
+  },
+  {
+    title: "Mensuração & Financeiro", color: "#0D1B4B",
+    questions: [
+      "Qual é a metodologia atual para mensurar o impacto das ações de CRM? Existe modelo de atribuição ou teste A/B sistemático (holdout groups)?",
+      "A dor de 'não conseguir mensurar financeiramente' se refere à falta de conexão entre ações de marketing e resultado de vendas, ou algo mais específico (ex.: margem, LTV, ROI incremental)?",
+      "As ações de CRM hoje são avaliadas isoladamente ou existe uma visão integrada de ROI considerando custo de canal, margem do produto e LTV do cliente?"
+    ]
+  },
+  {
+    title: "Clusterização & Ciclo de Vida", color: "#E5006D",
+    questions: [
+      "Sobre o motor de clusterização interno, quantos segmentos/clusters existem atualmente e como eles são criados? (comportamento de compra, dados demográficos, financeiros...)",
+      "Existem modelos avançados de ML integrados à clusterização e ciclo de vida (propensão à compra, churn ou reativação) em produção?",
+      "Como os outputs dos modelos e feedback de campanhas retroalimentam as ações de CRM hoje? O loop de aprendizado existe de forma automatizada ou é manual?"
+    ]
+  },
+  {
+    title: "Omnicanalidade", color: "#0D1B4B",
+    questions: [
+      "Qual é o nível de integração atual entre loja física, ecommerce e Perfisa do ponto de vista de visão unificada do cliente?",
+      "O maior gap de omnicanalidade hoje é de dados (não sabe que é o mesmo cliente) ou de comunicação (sabe quem é, mas não se comunica de forma integrada)?",
+      "Qual das três frentes (loja, ecommerce, Perfisa) tem maior urgência de integração na visão do time de CRM? Por quê?"
+    ]
+  }
+];
+
+// Build flat list
+let gq = 0;
+const ALL_QS = SECTIONS.flatMap(s => s.questions.map(q => ({ id: `q${++gq}`, section: s.title, num: gq, text: q })));
+const TOTAL = ALL_QS.length;
+
+// ── State ─────────────────────────────────────────────────────────────────────
+let answers = {};
+let saveTimer = null;
+let recorders = {};
+
+// ── Restore from localStorage backup ─────────────────────────────────────────
+function localSave() {
+  try { localStorage.setItem(LOCAL_KEY, JSON.stringify(answers)); } catch(_) {}
+}
+function localRestore() {
+  try {
+    const raw = localStorage.getItem(LOCAL_KEY);
+    if (raw) answers = JSON.parse(raw);
+  } catch(_) {}
+}
+
+// ── Google Sheets sync ────────────────────────────────────────────────────────
+function setSyncStatus(state, label) {
+  const badge = document.getElementById('syncBadge');
+  const lbl   = document.getElementById('syncLabel');
+  badge.className = 'sync-badge ' + state;
+  lbl.textContent = label;
+}
+
+async function syncToSheets() {
+  setSyncStatus('syncing', 'Salvando no Sheets...');
+  const payload = {
+    answers: ALL_QS.map(q => ({
+      section:     q.section,
+      num:         q.num,
+      question:    q.text,
+      answer:      answers[q.id]?.answer      || "",
+      responsible: answers[q.id]?.responsible || "",
+      status:      answers[q.id]?.status      || "pending"
+    }))
+  };
+  try {
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",        // Apps Script requires no-cors
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    // no-cors returns opaque response — if fetch didn't throw, treat as success
+    const now = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    setSyncStatus('synced', `✓ Salvo no Sheets às ${now}`);
+    localSave();
+  } catch(err) {
+    setSyncStatus('error', '⚠ Erro ao salvar — tente novamente');
+    showToast('⚠️ Erro ao salvar no Google Sheets. Backup local mantido.');
+  }
+}
+
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(syncToSheets, 1500); // debounce 1.5s
+}
+
+// ── Render ────────────────────────────────────────────────────────────────────
+function render() {
+  const main = document.getElementById('mainContent');
+  main.innerHTML = '';
+
+  SECTIONS.forEach(section => {
+    const sqs = ALL_QS.filter(q => q.section === section.title);
+
+    const hdr = document.createElement('div');
+    hdr.className = 'section-header';
+    hdr.innerHTML = `
+      <span class="section-pill" style="background:${section.color}">${section.title}</span>
+      <div class="section-line"></div>
+      <span class="section-count">${sqs.length} pergunta${sqs.length > 1 ? 's' : ''}</span>
+    `;
+    main.appendChild(hdr);
+
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.06),0 4px 20px rgba(13,27,75,0.05)';
+
+    const tbl = document.createElement('table');
+    tbl.className = 'q-table';
+    tbl.innerHTML = `<thead><tr>
+      <th class="col-num">#</th>
+      <th class="col-q">Pergunta</th>
+      <th class="col-ans">Resposta (Preencher)</th>
+      <th class="col-resp">Responsável</th>
+      <th class="col-st">Status</th>
+    </tr></thead>`;
+
+    const tbody = document.createElement('tbody');
+    sqs.forEach((q, qi) => {
+      const a = answers[q.id] || {};
+      const bg = qi % 2 === 0 ? '#ffffff' : '#f9faff';
+      const tr = document.createElement('tr');
+      tr.style.background = bg;
+      tr.innerHTML = `
+        <td class="col-num" style="background:${bg}">
+          <span class="q-num-badge" style="color:${section.color}">${q.num}</span>
+        </td>
+        <td style="background:${bg}"><div style="font-size:13px;line-height:1.6;color:#1a1a2e">${q.text}</div></td>
+        <td style="padding:12px 14px;background:${bg}">
+          <textarea class="answer-input ${a.answer ? 'has-content' : ''}" id="ans-${q.id}" rows="3" placeholder="Digite sua resposta aqui...">${a.answer || ''}</textarea>
+          <button class="record-btn" id="rec-${q.id}" onclick="toggleRec('${q.id}')">
+            <span class="rec-dot"></span>
+            <span class="rec-lbl">🎙 Gravar áudio</span>
+          </button>
+        </td>
+        <td style="background:${bg};padding:12px 14px">
+          <input type="text" class="resp-input" id="resp-${q.id}" placeholder="Nome / Área" value="${a.responsible || ''}">
+        </td>
+        <td style="background:${bg};padding:12px 14px">
+          <select class="status-select" id="status-${q.id}">
+            <option value="pending" ${(!a.status || a.status==='pending') ? 'selected':''}>⏳ Em andamento</option>
+            <option value="done"    ${a.status==='done'    ? 'selected':''}>✅ Completo</option>
+            <option value="na"      ${a.status==='na'      ? 'selected':''}>❌ N/A</option>
+          </select>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    tbl.appendChild(tbody);
+    wrap.appendChild(tbl);
+    main.appendChild(wrap);
+  });
+
+  // Footer
+  const footer = document.createElement('div');
+  footer.className = 'footer-cta';
+  footer.innerHTML = `
+    <div>
+      <h3>Pronto? Exporte suas respostas.</h3>
+      <p>Gera um arquivo .txt com todas as perguntas e respostas. As respostas já estão salvas no Google Sheets automaticamente.</p>
+    </div>
+    <button class="btn-export" onclick="exportAnswers()">Exportar Respostas →</button>
+  `;
+  main.appendChild(footer);
+
+  wireListeners();
+  updateProgress();
+}
+
+// ── Wire listeners ────────────────────────────────────────────────────────────
+function wireListeners() {
+  ALL_QS.forEach(q => {
+    const ta     = document.getElementById(`ans-${q.id}`);
+    const resp   = document.getElementById(`resp-${q.id}`);
+    const status = document.getElementById(`status-${q.id}`);
+
+    if (ta) ta.addEventListener('input', () => {
+      if (!answers[q.id]) answers[q.id] = {};
+      answers[q.id].answer = ta.value;
+      ta.classList.toggle('has-content', !!ta.value.trim());
+      updateProgress();
+      scheduleSave();
+    });
+    if (resp) resp.addEventListener('input', () => {
+      if (!answers[q.id]) answers[q.id] = {};
+      answers[q.id].responsible = resp.value;
+      scheduleSave();
+    });
+    if (status) status.addEventListener('change', () => {
+      if (!answers[q.id]) answers[q.id] = {};
+      answers[q.id].status = status.value;
+      scheduleSave();
+    });
+  });
+}
+
+// ── Progress ──────────────────────────────────────────────────────────────────
+function updateProgress() {
+  const filled = ALL_QS.filter(q => answers[q.id]?.answer?.trim()).length;
+  const pct = Math.round((filled / TOTAL) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressCount').textContent = `${filled} de ${TOTAL} respondidas`;
+  document.getElementById('answeredStat').textContent = filled;
+}
+
+// ── Audio recording ───────────────────────────────────────────────────────────
+function toggleRec(qid) {
+  if (recorders[qid]?.active) stopRec(qid);
+  else startRec(qid);
+}
+
+function startRec(qid) {
+  if (!('SpeechRecognition' in window) && !('webkitSpeechRecognition' in window)) {
+    showToast('⚠️ Use Chrome ou Edge para gravar áudio.'); return;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const r = new SR();
+  r.lang = 'pt-BR'; r.continuous = true; r.interimResults = true;
+  const ta = document.getElementById(`ans-${qid}`);
+  let committed = ta.value;
+
+  r.onstart = () => {
+    const btn = document.getElementById(`rec-${qid}`);
+    btn.classList.add('recording');
+    btn.querySelector('.rec-lbl').textContent = '⏹ Parar gravação';
+    ta.classList.add('rec-active');
+  };
+  r.onresult = e => {
+    let final = '', interim = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      if (e.results[i].isFinal) final += e.results[i][0].transcript + ' ';
+      else interim += e.results[i][0].transcript;
+    }
+    if (final) committed += final;
+    ta.value = committed + interim;
+    if (!answers[qid]) answers[qid] = {};
+    answers[qid].answer = ta.value;
+    ta.classList.toggle('has-content', !!ta.value.trim());
+    updateProgress();
+    scheduleSave();
+  };
+  r.onerror = () => stopRec(qid);
+  r.onend   = () => {
+    if (recorders[qid]?.active) { try { r.start(); } catch(_) {} }
+    else stopRecUI(qid);
+  };
+  recorders[qid] = { recognition: r, active: true };
+  r.start();
+}
+
+function stopRec(qid) {
+  if (recorders[qid]) { recorders[qid].active = false; recorders[qid].recognition.stop(); }
+  stopRecUI(qid);
+  showToast('✅ Áudio transcrito e salvo!');
+}
+
+function stopRecUI(qid) {
+  const btn = document.getElementById(`rec-${qid}`);
+  const ta  = document.getElementById(`ans-${qid}`);
+  if (btn) { btn.classList.remove('recording'); btn.querySelector('.rec-lbl').textContent = '🎙 Gravar áudio'; }
+  if (ta)  ta.classList.remove('rec-active');
+}
+
+// ── Export TXT ────────────────────────────────────────────────────────────────
+function exportAnswers() {
+  const statusMap = { done: '✅ Completo', na: '❌ N/A', pending: '⏳ Em andamento' };
+  let out = `ARTEFACT × PERNAMBUCANAS\nQuestionário Pré-Discovery — Personalização & CRM\nMarço 2026\n${'='.repeat(60)}\n\n`;
+  SECTIONS.forEach(s => {
+    out += `\n── ${s.title.toUpperCase()} ──\n\n`;
+    ALL_QS.filter(q => q.section === s.title).forEach(q => {
+      const a = answers[q.id] || {};
+      out += `${q.num}. ${q.text}\nResposta: ${a.answer || '(não preenchido)'}\n`;
+      if (a.responsible) out += `Responsável: ${a.responsible}\n`;
+      out += `Status: ${statusMap[a.status || 'pending']}\n\n`;
+    });
+  });
+  const el = document.createElement('a');
+  el.href = URL.createObjectURL(new Blob([out], { type: 'text/plain;charset=utf-8' }));
+  el.download = 'Artefact_Pernambucanas_Discovery.txt';
+  el.click();
+  showToast('📄 Arquivo exportado com sucesso!');
+}
+
+// ── Toast ─────────────────────────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+localRestore();
+render();
+</script>
+
+
+</body></html>
